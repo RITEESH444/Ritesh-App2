@@ -45,7 +45,11 @@ A student-focused web application developed as part of the Ritesh App portfolio.
 python -m http.server 5500 --directory frontend
 ```
 
-5. Open http://127.0.0.1:5500 in your browser.
+5. Open the following address in your browser:
+
+http://127.0.0.1:5500
+
+The frontend runs directly in the browser.
 
 ## Live Web Application
 
@@ -67,9 +71,6 @@ The repository also includes a separate Python and Flask backend implementation.
 
 ```text
 FlashMind/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
