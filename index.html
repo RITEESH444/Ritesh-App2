@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Flashcard App - Create, organize and study flashcards efficiently.">
+    <title>FlashMind | Smart Flashcards</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <span>Flash<span class="brand-accent">Mind</span></span>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-page="dashboard">
+                    <i class="fa-solid fa-house"></i><span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-page="flashcards">
+                    <i class="fa-solid fa-clone"></i><span>My Flashcards</span>
+                </button>
+                <button class="nav-item" data-page="create">
+                    <i class="fa-solid fa-circle-plus"></i><span>Create Flashcards</span>
+                </button>
+                <button class="nav-item" data-page="study">
+                    <i class="fa-solid fa-book-open"></i><span>Study Mode</span>
+                </button>
+                <button class="nav-item" data-page="progress">
+                    <i class="fa-solid fa-chart-line"></i><span>Progress & Statistics</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button class="nav-item" data-page="settings">
+                    <i class="fa-solid fa-gear"></i><span>Settings</span>
+                </button>
+
+                <div class="sidebar-profile">
+                    <div class="avatar">R</div>
+                    <div class="profile-info">
+                        <strong>Student</strong>
+                        <span>Personal Workspace</span>
+                    </div>
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <strong id="pageBreadcrumb">Dashboard</strong>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="date-display">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="currentDate">Today</span>
+                    </div>
+                    <div class="top-avatar">R</div>
+                </div>
+            </header>
+
+            <div class="page-container">
+
+                <!-- DASHBOARD -->
+                <section class="page active" id="dashboard">
+                    <div class="welcome-section">
+                        <div>
+                            <p class="eyebrow">YOUR LEARNING SPACE</p>
+                            <h1>Welcome back, Student <span class="wave">✦</span></h1>
+                            <p class="subtitle">Build knowledge, one flashcard at a time.</p>
+                        </div>
+                        <button class="primary-btn" data-goto="create">
+                            <i class="fa-solid fa-plus"></i> Create Flashcard
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Flashcards</span>
+                                <div class="stat-icon purple"><i class="fa-solid fa-clone"></i></div>
+                            </div>
+                            <h2 id="totalCards">0</h2>
+                            <p>Cards in your collection</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Categories</span>
+                                <div class="stat-icon blue"><i class="fa-solid fa-folder"></i></div>
+                            </div>
+                            <h2 id="totalCategories">0</h2>
+                            <p>Unique learning topics</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Reviewed</span>
+                                <div class="stat-icon green"><i class="fa-solid fa-check-circle"></i></div>
+                            </div>
+                            <h2 id="reviewedCards">0</h2>
+                            <p>Cards studied</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Study Progress</span>
+                                <div class="stat-icon orange"><i class="fa-solid fa-chart-pie"></i></div>
+                            </div>
+                            <h2 id="studyPercentage">0%</h2>
+                            <p>Overall completion</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="panel recent-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Recent Flashcards</h3>
+                                    <p>Your latest additions</p>
+                                </div>
+                                <button class="text-btn" data-goto="flashcards">View all <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                            <div id="recentCards" class="recent-list">
+                                <div class="empty-state">
+                                    <i class="fa-regular fa-folder-open"></i>
+                                    <h3>No flashcards yet</h3>
+                                    <p>Create your first flashcard to get started.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel quick-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Quick Actions</h3>
+                                    <p>Jump into learning</p>
+                                </div>
+                            </div>
+
+                            <button class="quick-action" data-goto="create">
+                                <div class="quick-icon purple"><i class="fa-solid fa-plus"></i></div>
+                                <div><strong>Create New Card</strong><span>Add a question and answer</span></div>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+
+                            <button class="quick-action" data-goto="flashcards">
+                                <div class="quick-icon blue"><i class="fa-solid fa-layer-group"></i></div>
+                                <div><strong>Browse Collection</strong><span>Explore your flashcards</span></div>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+
+                            <button class="quick-action" data-goto="study">
+                                <div class="quick-icon green"><i class="fa-solid fa-book-open"></i></div>
+                                <div><strong>Start Studying</strong><span>Practice active recall</span></div>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FLASHCARDS -->
+                <section class="page" id="flashcards">
+                    <div class="page-heading">
+                        <div>
+                            <p class="eyebrow">YOUR COLLECTION</p>
+                            <h1>My Flashcards</h1>
+                            <p class="subtitle">Manage and organize your learning material.</p>
+                        </div>
+                        <button class="primary-btn" data-goto="create"><i class="fa-solid fa-plus"></i> Add New Card</button>
+                    </div>
+
+                    <div class="toolbar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search flashcards...">
+                        </div>
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+
+                    <div class="flashcard-grid" id="flashcardGrid">
+                        <div class="empty-state">
+                            <i class="fa-regular fa-folder-open"></i>
+                            <h3>Your collection is empty</h3>
+                            <p>Create flashcards to see them here.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CREATE -->
+                <section class="page" id="create">
+                    <div class="page-heading">
+                        <div>
+                            <p class="eyebrow">BUILD YOUR KNOWLEDGE</p>
+                            <h1>Create Flashcard</h1>
+                            <p class="subtitle">Add a new question and answer to your collection.</p>
+                        </div>
+                    </div>
+
+                    <div class="create-layout">
+                        <div class="panel form-panel">
+                            <form id="flashcardForm">
+                                <div class="form-heading">
+                                    <h3>Flashcard Details</h3>
+                                    <p>Fill in the information below.</p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="question">Question <span>*</span></label>
+                                    <textarea id="question" placeholder="Enter your question here..." required maxlength="500"></textarea>
+                                    <small>Write a clear question to test your knowledge.</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="answer">Answer <span>*</span></label>
+                                    <textarea id="answer" placeholder="Enter the answer here..." required maxlength="1000"></textarea>
+                                    <small>Provide a simple and accurate answer.</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="category">Category</label>
+                                    <input type="text" id="category" placeholder="e.g. Computer Science, Mathematics" maxlength="50">
+                                    <small>Group your flashcards by topic.</small>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="reset" class="secondary-btn">Clear Form</button>
+                                    <button type="submit" class="primary-btn"><i class="fa-solid fa-check"></i> Save Flashcard</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="panel preview-panel">
+                            <div class="panel-heading">
+                                <div><h3>Live Preview</h3><p>See how your card will look.</p></div>
+                            </div>
+                            <div class="preview-card">
+                                <span class="preview-label">QUESTION</span>
+                                <h3 id="previewQuestion">Your question will appear here...</h3>
+                                <div class="preview-divider"></div>
+                                <span class="preview-label">ANSWER</span>
+                                <p id="previewAnswer">Your answer will appear here...</p>
+                                <span class="preview-category" id="previewCategory">General</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STUDY MODE -->
+                <section class="page" id="study">
+                    <div class="page-heading">
+                        <div>
+                            <p class="eyebrow">ACTIVE RECALL</p>
+                            <h1>Study Mode</h1>
+                            <p class="subtitle">Test your memory and strengthen what you learn.</p>
+                        </div>
+                    </div>
+
+                    <div class="study-container panel">
+                        <div class="study-top">
+                            <span id="studyCounter">Card 0 of 0</span>
+                            <span class="study-category" id="studyCategory">General</span>
+                        </div>
+
+                        <div class="study-progress"><div id="studyProgressBar"></div></div>
+
+                        <div class="study-card" id="studyCard">
+                            <span class="preview-label" id="studyLabel">QUESTION</span>
+                            <h2 id="studyText">Your flashcards will appear here.</h2>
+                            <button class="reveal-btn" id="revealAnswer"><i class="fa-regular fa-eye"></i> Reveal Answer</button>
+                        </div>
+
+                        <div class="study-controls">
+                            <button class="secondary-btn" id="previousCard"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                            <button class="secondary-btn" id="shuffleCards"><i class="fa-solid fa-shuffle"></i> Shuffle</button>
+                            <button class="primary-btn" id="nextCard">Next <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PROGRESS -->
+                <section class="page" id="progress">
+                    <div class="page-heading">
+                        <div>
+                            <p class="eyebrow">YOUR PERFORMANCE</p>
+                            <h1>Progress & Statistics</h1>
+                            <p class="subtitle">Track your learning activity and collection growth.</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="stat-top"><span>Total Cards</span><div class="stat-icon purple"><i class="fa-solid fa-clone"></i></div></div><h2 id="progressTotal">0</h2><p>Cards created</p></div>
+                        <div class="stat-card"><div class="stat-top"><span>Reviewed</span><div class="stat-icon green"><i class="fa-solid fa-check"></i></div></div><h2 id="progressReviewed">0</h2><p>Cards reviewed</p></div>
+                        <div class="stat-card"><div class="stat-top"><span>Remaining</span><div class="stat-icon orange"><i class="fa-solid fa-hourglass-half"></i></div></div><h2 id="progressRemaining">0</h2><p>Cards to review</p></div>
+                        <div class="stat-card"><div class="stat-top"><span>Categories</span><div class="stat-icon blue"><i class="fa-solid fa-folder"></i></div></div><h2 id="progressCategories">0</h2><p>Topics available</p></div>
+                    </div>
+
+                    <div class="panel progress-panel">
+                        <div class="panel-heading"><div><h3>Overall Study Progress</h3><p>Your reviewed flashcards compared with your total collection.</p></div></div>
+                        <div class="progress-summary"><strong id="progressPercent">0%</strong><span>Completion</span></div>
+                        <div class="large-progress"><div id="largeProgressBar"></div></div>
+                    </div>
+                </section>
+
+                <!-- SETTINGS -->
+                <section class="page" id="settings">
+                    <div class="page-heading">
+                        <div>
+                            <p class="eyebrow">PREFERENCES</p>
+                            <h1>Settings</h1>
+                            <p class="subtitle">Manage your workspace preferences.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel settings-panel">
+                        <div class="settings-section">
+                            <h3>Workspace</h3>
+                            <p>Personalize your flashcard experience.</p>
+                            <div class="setting-row">
+                                <div><strong>Application Name</strong><span>Smart Flashcard App</span></div>
+                                <span class="setting-value">FlashMind</span>
+                            </div>
+                            <div class="setting-row">
+                                <div><strong>Data Storage</strong><span>Your flashcards are stored through the local backend.</span></div>
+                                <span class="status-label"><i class="fa-solid fa-circle"></i> Local API</span>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h3>Data Management</h3>
+                            <p>Manage your saved flashcards.</p>
+                            <div class="setting-row">
+                                <div><strong>Export Flashcards</strong><span>Download your collection as a JSON file.</span></div>
+                                <button class="secondary-btn" id="exportBtn"><i class="fa-solid fa-download"></i> Export</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <footer class="footer">
+                <span>© 2026 FlashMind. Built for better learning.</span>
+                <span>Learn smarter. Remember longer.</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
