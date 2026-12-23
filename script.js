@@ -5,6 +5,7 @@ let flashcards = [];
 let studyCards = [];
 let currentStudyIndex = 0;
 let showingAnswer = false;
+let editingCardId = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -12,7 +13,6 @@ function showToast(message) {
     const toast = $("toast");
     toast.textContent = message;
     toast.classList.add("show");
-
     setTimeout(() => toast.classList.remove("show"), 2800);
 }
 
@@ -73,9 +73,7 @@ async function fetchFlashcards() {
     try {
         const response = await fetch(`${API_URL}/flashcards`);
 
-        if (!response.ok) {
-            throw new Error("Unable to load flashcards.");
-        }
+        if (!response.ok) throw new Error("Unable to load flashcards.");
 
         flashcards = await response.json();
 
@@ -92,17 +90,13 @@ async function createFlashcard(question, answer, category) {
     try {
         const response = await fetch(`${API_URL}/flashcards`, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ question, answer, category })
         });
 
         const result = await response.json();
 
-        if (!response.ok) {
-            throw new Error(result.message || "Could not create flashcard.");
-        }
+        if (!response.ok) throw new Error(result.message);
 
         flashcards.push(result.flashcard);
 
@@ -118,10 +112,93 @@ async function createFlashcard(question, answer, category) {
     }
 }
 
-async function deleteFlashcard(id) {
-    if (!confirm("Are you sure you want to delete this flashcard?")) {
+// EDIT FLASHCARD
+
+function editFlashcard(id) {
+    const card = flashcards.find(item => item.id === id);
+
+    if (!card) {
+        showToast("Flashcard not found.");
         return;
     }
+
+    editingCardId = id;
+
+    $("question").value = card.question;
+    $("answer").value = card.answer;
+    $("category").value = card.category || "General";
+
+    updatePreview();
+
+    const submitButton = $("flashcardForm").querySelector(
+        'button[type="submit"]'
+    );
+
+    if (submitButton) {
+        submitButton.innerHTML =
+            '<i class="fa-solid fa-floppy-disk"></i> Update Flashcard';
+    }
+
+    navigateTo("create");
+    showToast("Edit your flashcard and save changes.");
+}
+
+async function updateFlashcard(id, question, answer, category) {
+    try {
+        const response = await fetch(
+            `${API_URL}/flashcards/${encodeURIComponent(id)}`,
+            {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ question, answer, category })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) throw new Error(result.message);
+
+        const index = flashcards.findIndex(card => card.id === id);
+
+        if (index !== -1) {
+            flashcards[index] = result.flashcard;
+        }
+
+        renderDashboard();
+        renderFlashcards();
+        renderProgress();
+
+        showToast("Flashcard updated successfully!");
+
+        resetFlashcardForm();
+        navigateTo("flashcards");
+
+    } catch (error) {
+        console.error(error);
+        showToast(error.message || "Unable to update flashcard.");
+    }
+}
+
+function resetFlashcardForm() {
+    editingCardId = null;
+    $("flashcardForm").reset();
+
+    const submitButton = $("flashcardForm").querySelector(
+        'button[type="submit"]'
+    );
+
+    if (submitButton) {
+        submitButton.innerHTML =
+            '<i class="fa-solid fa-plus"></i> Create Flashcard';
+    }
+
+    updatePreview();
+}
+
+// DELETE FLASHCARD
+
+async function deleteFlashcard(id) {
+    if (!confirm("Are you sure you want to delete this flashcard?")) return;
 
     try {
         const response = await fetch(
@@ -131,9 +208,7 @@ async function deleteFlashcard(id) {
 
         const result = await response.json();
 
-        if (!response.ok) {
-            throw new Error(result.message || "Could not delete flashcard.");
-        }
+        if (!response.ok) throw new Error(result.message);
 
         flashcards = flashcards.filter(card => card.id !== id);
 
@@ -156,6 +231,7 @@ function renderDashboard() {
     );
 
     const reviewed = flashcards.filter(card => card.reviewed).length;
+
     const percentage = flashcards.length
         ? Math.round((reviewed / flashcards.length) * 100)
         : 0;
@@ -230,14 +306,26 @@ function renderFlashcards() {
                 <span class="card-category">
                     ${escapeHTML(card.category || "General")}
                 </span>
+
                 <h3>${escapeHTML(card.question)}</h3>
+
                 <div class="flashcard-item-footer">
                     <span>${card.reviewed ? "Reviewed" : "Not reviewed"}</span>
-                    <button class="delete-btn"
-                        data-delete="${escapeHTML(card.id)}"
-                        aria-label="Delete flashcard">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
+
+                    <div class="card-actions">
+                        <button class="edit-btn"
+                            data-edit="${escapeHTML(card.id)}"
+                            aria-label="Edit flashcard"
+                            title="Edit flashcard">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+
+                        <button class="delete-btn"
+                            data-delete="${escapeHTML(card.id)}"
+                            aria-label="Delete flashcard">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
                 </div>
             </article>
         `).join("")
@@ -254,12 +342,18 @@ function renderFlashcards() {
             deleteFlashcard(button.dataset.delete);
         });
     });
+
+    document.querySelectorAll("[data-edit]").forEach(button => {
+        button.addEventListener("click", () => {
+            editFlashcard(button.dataset.edit);
+        });
+    });
 }
 
 $("searchInput").addEventListener("input", renderFlashcards);
 $("categoryFilter").addEventListener("change", renderFlashcards);
 
-// CREATE FLASHCARD
+// CREATE AND UPDATE FORM
 
 $("flashcardForm").addEventListener("submit", async event => {
     event.preventDefault();
@@ -273,10 +367,27 @@ $("flashcardForm").addEventListener("submit", async event => {
         return;
     }
 
-    await createFlashcard(question, answer, category);
+    if (question.length > 500 || answer.length > 2000) {
+        showToast("Question or answer exceeds the allowed length.");
+        return;
+    }
 
-    $("flashcardForm").reset();
-    updatePreview();
+    if (category.length > 50) {
+        showToast("Category must be at most 50 characters.");
+        return;
+    }
+
+    if (editingCardId) {
+        await updateFlashcard(
+            editingCardId,
+            question,
+            answer,
+            category
+        );
+    } else {
+        await createFlashcard(question, answer, category);
+        resetFlashcardForm();
+    }
 });
 
 function updatePreview() {
@@ -295,7 +406,20 @@ function updatePreview() {
 });
 
 $("flashcardForm").addEventListener("reset", () => {
-    setTimeout(updatePreview, 0);
+    setTimeout(() => {
+        editingCardId = null;
+
+        const submitButton = $("flashcardForm").querySelector(
+            'button[type="submit"]'
+        );
+
+        if (submitButton) {
+            submitButton.innerHTML =
+                '<i class="fa-solid fa-plus"></i> Create Flashcard';
+        }
+
+        updatePreview();
+    }, 0);
 });
 
 // STUDY MODE
@@ -328,12 +452,8 @@ function renderStudyCard() {
         `Card ${currentStudyIndex + 1} of ${total}`;
 
     $("studyCategory").textContent = card.category || "General";
-
-    $("studyLabel").textContent =
-        showingAnswer ? "ANSWER" : "QUESTION";
-
-    $("studyText").textContent =
-        showingAnswer ? card.answer : card.question;
+    $("studyLabel").textContent = showingAnswer ? "ANSWER" : "QUESTION";
+    $("studyText").textContent = showingAnswer ? card.answer : card.question;
 
     $("revealAnswer").style.display =
         showingAnswer ? "none" : "inline-flex";
@@ -352,24 +472,32 @@ $("revealAnswer").addEventListener("click", async () => {
     const card = studyCards[currentStudyIndex];
 
     if (!card.reviewed) {
-        card.reviewed = true;
-
         try {
             const response = await fetch(
                 `${API_URL}/flashcards/${encodeURIComponent(card.id)}/review`,
                 { method: "PATCH" }
             );
 
-            if (response.ok) {
-                const result = await response.json();
-                Object.assign(card, result.flashcard || {});
+            if (!response.ok) {
+                throw new Error("Could not save review status.");
             }
-        } catch (error) {
-            console.error("Review update failed:", error);
-        }
 
-        renderDashboard();
-        renderProgress();
+            const result = await response.json();
+            Object.assign(card, result.flashcard || {});
+
+            const mainCard = flashcards.find(item => item.id === card.id);
+
+            if (mainCard) {
+                Object.assign(mainCard, result.flashcard || {});
+            }
+
+            renderDashboard();
+            renderProgress();
+
+        } catch (error) {
+            console.error(error);
+            showToast("Could not save review status.");
+        }
     }
 
     renderStudyCard();
