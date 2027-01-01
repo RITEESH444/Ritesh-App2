@@ -1,17 +1,16 @@
-
 :root {
-    --primary: #6958e8;
-    --primary-dark: #5543d2;
-    --primary-light: #f0edff;
-    --background: #f7f8fc;
+    --primary: #e11d48;
+    --primary-dark: #be123c;
+    --primary-light: #fff1f2;
+    --background: #fdf8f9;
     --surface: #ffffff;
-    --text: #20213a;
-    --muted: #85869b;
-    --border: #ececf3;
+    --text: #2a1820;
+    --muted: #8f7b83;
+    --border: #f3e4e8;
     --green: #20ad80;
     --orange: #ed9c45;
     --blue: #4285e8;
-    --shadow: 0 5px 25px rgba(34, 35, 75, 0.045);
+    --shadow: 0 5px 25px rgba(225, 29, 72, 0.055);
 }
 
 * {
@@ -72,7 +71,7 @@ button {
     display: grid;
     place-items: center;
     color: white;
-    background: linear-gradient(135deg, #8874ff, #5947d9);
+    background: linear-gradient(135deg, #fb7185, #e11d48);
     font-size: 16px;
 }
 
@@ -81,7 +80,7 @@ button {
 }
 
 .sidebar-label, .eyebrow {
-    color: #a1a0b4;
+    color: #b49aa4;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -103,7 +102,7 @@ button {
     min-height: 46px;
     border: none;
     background: transparent;
-    color: #77788d;
+    color: #826d75;
     border-radius: 9px;
     display: flex;
     align-items: center;
@@ -121,7 +120,7 @@ button {
 }
 
 .nav-item:hover {
-    background: #f7f6ff;
+    background: #fff5f6;
     color: var(--primary);
 }
 
@@ -149,7 +148,7 @@ button {
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: #e9e5ff;
+    background: #ffe4e6;
     color: var(--primary);
     font-weight: 800;
 }
@@ -217,7 +216,7 @@ button {
     display: flex;
     gap: 9px;
     align-items: center;
-    color: #77788d;
+    color: #826d75;
     font-size: 12px;
 }
 
@@ -306,7 +305,7 @@ h1 {
     background: var(--primary);
     color: white;
     border: 1px solid var(--primary);
-    box-shadow: 0 4px 12px rgba(105, 88, 232, 0.16);
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.18);
 }
 
 .primary-btn:hover {
@@ -316,7 +315,7 @@ h1 {
 
 .secondary-btn {
     background: white;
-    color: #66677e;
+    color: #705b63;
     border: 1px solid var(--border);
 }
 
@@ -347,7 +346,7 @@ h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: #77788d;
+    color: #826d75;
     font-size: 12px;
     font-weight: 600;
     gap: 8px;
@@ -363,8 +362,8 @@ h1 {
 }
 
 .purple {
-    color: #7762e8;
-    background: #f0edff;
+    color: #e11d48;
+    background: #fff1f2;
 }
 
 .blue {
@@ -390,7 +389,7 @@ h1 {
 
 .stat-card > p {
     margin-top: 5px;
-    color: #a0a0b1;
+    color: #ab979f;
     font-size: 11px;
 }
 
@@ -446,7 +445,7 @@ h1 {
 
 .empty-state > i {
     font-size: 30px;
-    color: #c6c0ed;
+    color: #f4b8c4;
     margin-bottom: 13px;
 }
 
@@ -471,8 +470,8 @@ h1 {
     align-items: center;
     gap: 13px;
     padding: 12px;
-    background: #fafaff;
-    border: 1px solid #f0eff8;
+    background: #fff9fa;
+    border: 1px solid #f7e9ed;
     border-radius: 9px;
 }
 
@@ -545,7 +544,7 @@ h1 {
 
 .quick-action > i {
     font-size: 11px;
-    color: #b1b0c0;
+    color: #c2aab2;
 }
 
 .quick-action:hover strong {
@@ -569,7 +568,7 @@ h1 {
     align-items: center;
     gap: 10px;
     padding: 0 13px;
-    color: #a0a0b1;
+    color: #ab979f;
 }
 
 .search-box input {
@@ -596,7 +595,7 @@ h1 {
 
 .toolbar select:focus, .form-group input:focus, .form-group textarea:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(105, 88, 232, 0.08);
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.09);
 }
 
 .flashcard-grid {
@@ -619,7 +618,7 @@ h1 {
 .flashcard-item:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow);
-    border-color: #dcd6ff;
+    border-color: #fecdd3;
 }
 
 .card-category {
@@ -701,7 +700,7 @@ h1 {
 
 .form-group small {
     display: block;
-    color: #a1a0b2;
+    color: #b49aa4;
     font-size: 10px;
     margin-top: 7px;
 }
@@ -715,8 +714,8 @@ h1 {
 
 .preview-card {
     min-height: 270px;
-    background: linear-gradient(145deg, #f7f5ff, #fbfaff);
-    border: 1px solid #e9e4ff;
+    background: linear-gradient(145deg, #fff1f2, #fff8f9);
+    border: 1px solid #ffe4e6;
     border-radius: 12px;
     padding: 22px;
     margin-top: 5px;
@@ -739,12 +738,12 @@ h1 {
 }
 
 .preview-divider {
-    border-top: 1px dashed #d8d2f1;
+    border-top: 1px dashed #f4c6ce;
     margin: 22px 0;
 }
 
 .preview-card p {
-    color: #686980;
+    color: #705b63;
     font-size: 12px;
     line-height: 1.7;
     margin-top: 11px;
@@ -787,14 +786,14 @@ h1 {
 .study-progress, .large-progress {
     height: 7px;
     border-radius: 10px;
-    background: #eeedf5;
+    background: #f5eaed;
     overflow: hidden;
 }
 
 .study-progress > div, .large-progress > div {
     height: 100%;
     width: 0;
-    background: linear-gradient(90deg, #8775f5, #5d4bdc);
+    background: linear-gradient(90deg, #fb7185, #e11d48);
     border-radius: inherit;
     transition: width 0.3s;
 }
@@ -820,7 +819,7 @@ h1 {
 .reveal-btn {
     background: var(--primary-light);
     color: var(--primary);
-    border: 1px solid #e5e0ff;
+    border: 1px solid #fecdd3;
     border-radius: 8px;
     padding: 11px 17px;
     font-size: 11px;
@@ -933,7 +932,7 @@ h1 {
     align-items: center;
     justify-content: space-between;
     padding: 0 42px;
-    color: #a1a0b2;
+    color: #b49aa4;
     font-size: 10px;
 }
 
@@ -943,7 +942,7 @@ h1 {
     right: 25px;
     padding: 14px 20px;
     border-radius: 9px;
-    background: #25243a;
+    background: #2a1820;
     color: white;
     font-size: 12px;
     opacity: 0;
