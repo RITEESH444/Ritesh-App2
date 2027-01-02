@@ -37,13 +37,17 @@ A student-focused application developed as **Project 02 of the Ritesh App portfo
 1. Clone or download this repository.
 2. Open the project folder.
 3. Open a terminal in the repository directory.
-4. Run:
+4. Run the following command:
 
-\`\`\`bash
+```bash
 python -m http.server 5500 --directory frontend
-\`\`\`
+```
 
-5. Open `http://127.0.0.1:5500` in your browser.
+5. Open the following address in your browser:
+
+```text
+http://127.0.0.1:5500
+```
 
 The frontend runs directly in the browser.
 
@@ -65,21 +69,27 @@ The repository also includes a separate Python/Flask backend implementation. The
 
 ## Project Structure
 
-\`\`\`text
-FlashMind/
-├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
+```text
+Ritesh-App2/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── backend/
 │   ├── app.py
 │   ├── flashcard.py
 │   ├── requirements.txt
 │   └── data/
 │       └── flashcards.json
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── index.html
+├── style.css
+├── script.js
 ├── .gitignore
 └── README.md
-\`\`\`
+```
 
 ## Developer
 
