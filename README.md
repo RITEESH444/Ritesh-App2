@@ -1,20 +1,21 @@
 # FlashMind — Smart Flashcard App
 
-A student-focused web application developed as part of the Ritesh App portfolio. FlashMind helps students create, organize, study, and track their learning progress using interactive flashcards.
+A student-focused application developed as **Project 02 of the Ritesh App portfolio**. It helps students create, organize, study, and track their learning progress using interactive flashcards.
 
 ## Features
 
+- **Dashboard:** View flashcard activity and statistics.
 - **Flashcard Management:** Create, edit, and delete flashcards.
 - **Category Organization:** Organize flashcards by subject or category.
-- **Search & Filter:** Quickly find specific flashcards.
-- **Interactive Study Mode:** Study flashcards with answer-reveal functionality.
+- **Search & Filter:** Find flashcards quickly.
+- **Study Mode:** Review flashcards with answer-reveal functionality.
 - **Card Navigation:** Move between flashcards while studying.
 - **Shuffle Cards:** Randomize flashcard order.
 - **Review Tracking:** Mark flashcards as reviewed.
 - **Learning Statistics:** Track study progress.
 - **JSON Export:** Export flashcards for backup.
-- **Persistent Storage:** Save flashcards using browser Local Storage.
-- **Responsive Interface:** Use the application on desktop and mobile devices.
+- **Local Storage:** Save flashcards in the browser.
+- **Responsive Design:** Supports desktop and mobile devices.
 
 ## Technologies Used
 
@@ -29,25 +30,20 @@ A student-focused web application developed as part of the Ritesh App portfolio.
 - Flask
 - JSON
 
-**Development Tools**
-- Visual Studio Code
-- Git
-- GitHub
+**Tools:** Visual Studio Code, Git, GitHub
 
-## How to Run the Web Application Locally
+## Run Locally
 
-1. Download or clone this repository.
-2. Open the project folder in VS Code or PowerShell.
+1. Clone or download this repository.
+2. Open the project folder.
 3. Open a terminal in the repository directory.
 4. Run:
 
-```powershell
+\`\`\`bash
 python -m http.server 5500 --directory frontend
-```
+\`\`\`
 
-5. Open the following address in your browser:
-
-http://127.0.0.1:5500
+5. Open `http://127.0.0.1:5500` in your browser.
 
 The frontend runs directly in the browser.
 
@@ -55,21 +51,21 @@ The frontend runs directly in the browser.
 
 **FlashMind — Smart Flashcard App**
 
-https://riteesh444.github.io/Ritesh-App2/
+[Open FlashMind](https://riteesh444.github.io/Ritesh-App2/)
+
+The web application runs directly in a browser.
 
 ## Data Storage
 
-FlashMind uses browser Local Storage to save flashcards on the current browser and device.
+FlashMind uses browser Local Storage to save flashcards on the current browser and device. Saved data remains available after refreshing the page unless the browser's site data is cleared.
 
-Saved flashcards remain available after refreshing the page unless the browser's site data is cleared.
+The JSON export feature allows users to create backups. Data is not automatically synchronized across devices.
 
-The JSON export feature allows users to create backups. Data is not automatically synchronized across different devices.
-
-The repository also includes a separate Python and Flask backend implementation.
+The repository also includes a separate Python/Flask backend implementation. The live GitHub Pages version runs entirely in the browser and uses Local Storage.
 
 ## Project Structure
 
-```text
+\`\`\`text
 FlashMind/
 ├── frontend/
 │   ├── index.html
@@ -83,27 +79,26 @@ FlashMind/
 │       └── flashcards.json
 ├── .gitignore
 └── README.md
-```
+\`\`\`
 
 ## Developer
 
 **Ritesh Yadav**
 
-GitHub Profile:  
-https://github.com/RITEESH444
-
-GitHub Repository:  
-https://github.com/RITEESH444/Ritesh-App2
+- [GitHub Profile](https://github.com/RITEESH444)
+- [Project Repository](https://github.com/RITEESH444/Ritesh-App2)
 
 ## Project Status
 
-**Project 02 — FlashMind: Smart Flashcard App**
+**Completed**
 
-- Frontend application: Completed
 - Flashcard management: Implemented
-- Study mode: Implemented
+- Study Mode: Implemented
+- Progress tracking: Implemented
 - Browser storage: Implemented
 - GitHub repository: Published
 - GitHub Pages deployment: Active
 
-Developed as part of the Ritesh App Project Portfolio.
+---
+
+Part of the **Ritesh App Project Portfolio**.
